@@ -1,0 +1,32 @@
+infraestructura:
+  nombre: "Red_Virtual_UTCV"
+  descripcion: "Infraestructura de red administrada mediante modelos"
+
+  switches:
+    - nombre: s1
+      protocolo: OpenFlow13
+
+  hosts:
+    - nombre: pc1
+      ip: 10.0.0.1/24
+      gateway: 10.0.0.254
+    - nombre: pc2
+      ip: 10.0.0.2/24
+      gateway: 10.0.0.254
+    - nombre: pc3
+      ip: 10.0.0.3/24
+      gateway: 10.0.0.254
+
+  enlaces:
+    - origen: pc1
+      destino: s1
+    - origen: pc2
+      destino: s1
+    - origen: pc3
+      destino: s1
+
+  controlador:
+    tipo: OpenFlow
+    direccion: 127.0.0.1
+    puerto: 6653
+    version: "1.3"
